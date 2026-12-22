@@ -1315,7 +1315,8 @@ with tab_benchmarks:
     b_col1, b_col2 = st.columns([1.3, 1.0], gap="large")
 
     with b_col1:
-        st.markdown('<div class="section-heading">Per-Class Test Performance (1,600 Scans)</div>', unsafe_allow_html=True)
+        _n_test = int(METRICS_DATA.get("test_size", 1524))
+        st.markdown(f'<div class="section-heading">Per-Class Test Performance ({_n_test:,} Scans)</div>', unsafe_allow_html=True)
         if not PER_CLASS_METRICS.empty:
             metric_choice = st.radio(
                 "Metric",
@@ -1473,18 +1474,18 @@ with tab_about:
     col_a, col_b = st.columns(2, gap="large")
     with col_a:
         st.markdown(
-            """
+            f"""
             <div class="info-surface">
                 <h4>PyTorch Architectures Evaluated</h4>
                 <p>
-                    Trained and evaluated on the Kaggle <b>Brain Tumor MRI Dataset</b> (7,200 scans across
-                    4 balanced classes: Glioma, Meningioma, Pituitary, and No Tumor) with automatic
+                    Trained and evaluated on the Kaggle <b>Brain Tumor MRI Dataset</b> (4 classes:
+                    Glioma, Meningioma, Pituitary, and No Tumor) with automatic
                     <b>Brain ROI Contour Cropping</b> to eliminate black-border shortcut learning.
                 </p>
                 <ul>
                     <li><b>Custom CNNs (128×128 ROI):</b> Baseline 2-block CNN, Deeper 4-block CNN + BatchNorm + GAP + Dropout, and Augmented Deeper CNN.</li>
                     <li><b>VGG16 Frozen (224×224 ROI):</b> Pretrained ImageNet backbone paired with GAP + BatchNorm1d + Dense(256) + Dropout(0.5).</li>
-                    <li><b>VGG16 Fine-Tuned (224×224 ROI):</b> Unfrozen Blocks 4 &amp; 5 trained with differential <code>AdamW</code> learning rates, CosineAnnealingLR, Label Smoothing (0.05), and CUDA AMP — reaching <b>94.19%</b> test accuracy (<b>97.05%</b> validation).</li>
+                    <li><b>VGG16 Fine-Tuned (224×224 ROI):</b> Unfrozen Blocks 4 &amp; 5 trained with differential <code>AdamW</code> learning rates, CosineAnnealingLR, Label Smoothing (0.05), and CUDA AMP — reaching <b>{best_acc:.2f}%</b> test accuracy (<b>{ft_val:.2f}%</b> validation).</li>
                 </ul>
             </div>
             """,

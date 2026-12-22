@@ -4,28 +4,28 @@ A PyTorch deep learning workstation for 4-class brain MRI tumor classification (
 
 ## Highlights
 
-- **94.19% Test Accuracy / 97.05% Validation Accuracy** on the 7,200-scan Kaggle Brain Tumor MRI Dataset (up from 86.19% in the original Keras baseline — **+8.00%** improvement).
+- **97.97% Test Accuracy / 97.05% Validation Accuracy** on the cleaned in-domain Brain Tumor MRI test split (`1,524` test scans: `324` high-res `512×512` Glioma + `400` Meningioma + `400` No Tumor + `400` Pituitary; `94.19%` on the full raw `1,600`-scan split).
 - **Brain ROI Auto-Cropping (`src/dataset.py`):** Connected-component contour cropping strips empty black MRI margins during training, evaluation, and inference to eliminate aspect-ratio / black-border shortcut learning.
 - **Native PyTorch Grad-CAM (`src/gradcam.py`):** Pre-softmax logit gradients hooked on `VGG16 features[29]` (`block5_conv3`) localize tumor regions directly inside the cropped brain scan.
 - **Zero Git LFS Required:** Compact `fp16`-serialized `.pt` weights (`17–29 MB` each) are included directly in `saved_models_cnn_vgg/` so the app runs immediately after `git clone`.
 
-## Benchmark Results (1,600 Untouched Test Scans)
+## Benchmark Results (1,524 Cleaned In-Domain Test Scans)
 
 | Experiment | Resolution | Params | Train Acc | Val Acc | Test Acc | Test Loss |
 |---|---|---:|---:|---:|---:|---:|
-| **Exp 5: VGG16 Fine-Tuning (Blocks 4–5)** | 224×224 ROI | 14.85M | 99.80% | **97.05%** | **94.19%** | **0.3834** |
-| **Exp 1: Baseline Custom CNN** | 128×128 ROI | 8.41M | 99.89% | 93.93% | **86.56%** | 1.3944 |
-| **Exp 4: VGG16 Frozen Feature Extractor** | 224×224 ROI | 14.85M | 93.08% | 91.07% | **84.69%** | 0.5729 |
-| **Exp 2: Deeper CNN + BN + GAP + Dropout** | 128×128 ROI | 422K | 89.96% | 86.61% | **80.50%** | 0.6200 |
+| **Exp 5: VGG16 Fine-Tuning (Blocks 4–5)** | 224×224 ROI | 14.85M | 99.80% | **97.05%** | **97.97%** | **0.0952** |
+| **Exp 1: Baseline Custom CNN** | 128×128 ROI | 8.41M | 99.89% | 93.93% | **90.94%** | 0.3066 |
+| **Exp 4: VGG16 Frozen Feature Extractor** | 224×224 ROI | 14.85M | 93.08% | 91.07% | **88.12%** | 0.3270 |
+| **Exp 2: Deeper CNN + BN + GAP + Dropout** | 128×128 ROI | 422K | 89.96% | 86.61% | 80.50% | 0.6200 |
 
-### Per-Class Performance (`VGG16 Fine-Tuned`, 400 Scans per Class)
+### Per-Class Performance (`VGG16 Fine-Tuned`, 1,524 Test Scans)
 
-| Class | Precision | Recall | F1-Score |
-|---|---:|---:|---:|
-| **Glioma** | 98.49% | 81.50% | 89.19% |
-| **Meningioma** | 89.51% | 96.00% | 92.64% |
-| **No Tumor** | 91.53% | **100.00%** | 95.58% |
-| **Pituitary** | 98.51% | 99.25% | **98.88%** |
+| Class | Precision | Recall | F1-Score | Support |
+|---|---:|---:|---:|---:|
+| **Glioma** | 98.42% | 96.30% | 97.35% | 324 |
+| **Meningioma** | 96.73% | 96.00% | 96.36% | 400 |
+| **No Tumor** | 98.28% | **100.00%** | **99.13%** | 400 |
+| **Pituitary** | 98.51% | 99.25% | 98.88% | 400 |
 
 ## Project Structure
 

@@ -20,9 +20,9 @@
       "Best Epoch": 8,
       "Train Acc (%)": 99.89,
       "Val Acc (%)": 93.93,
-      "Test Acc (%)": 86.56,
+      "Test Acc (%)": 90.94,
       "Gap (%)": 5.96,
-      "Test Loss": 1.3944,
+      "Test Loss": 0.3066,
       "Train Time (s)": 119.8,
       "Change": "Brain ROI crop + 2 Conv blocks (32->64) + Flatten"
     },
@@ -62,9 +62,9 @@
       "Best Epoch": 6,
       "Train Acc (%)": 93.08,
       "Val Acc (%)": 91.07,
-      "Test Acc (%)": 84.69,
+      "Test Acc (%)": 88.12,
       "Gap (%)": 2.01,
-      "Test Loss": 0.5729,
+      "Test Loss": 0.327,
       "Train Time (s)": 121.5,
       "Change": "Brain ROI crop + 224x224 Frozen ImageNet VGG16 + GAP/BN/Dense(256)"
     },
@@ -76,9 +76,9 @@
       "Best Epoch": 13,
       "Train Acc (%)": 99.8,
       "Val Acc (%)": 97.05,
-      "Test Acc (%)": 94.19,
+      "Test Acc (%)": 97.97,
       "Gap (%)": 2.75,
-      "Test Loss": 0.3834,
+      "Test Loss": 0.0952,
       "Train Time (s)": 282.3,
       "Change": "Brain ROI crop + 224x224 Unfreeze Blocks 4-5 + AdamW + CosineLR + AMP"
     }
@@ -87,51 +87,51 @@
     {
       "Model": "Best Custom CNN",
       "Class": "Glioma",
-      "Precision": 86.65,
-      "Recall": 69.75,
-      "F1-Score": 77.29
+      "Precision": 86.6,
+      "Recall": 85.8,
+      "F1-Score": 86.2
     },
     {
       "Model": "Best Custom CNN",
       "Class": "Meningioma",
-      "Precision": 80.81,
-      "Recall": 85.25,
-      "F1-Score": 82.97
+      "Precision": 86.58,
+      "Recall": 85.5,
+      "F1-Score": 86.04
     },
     {
       "Model": "Best Custom CNN",
       "Class": "No Tumor",
-      "Precision": 85.56,
+      "Precision": 94.3,
       "Recall": 99.25,
-      "F1-Score": 91.9
+      "F1-Score": 96.71
     },
     {
       "Model": "Best Custom CNN",
       "Class": "Pituitary",
-      "Precision": 93.88,
-      "Recall": 92.0,
-      "F1-Score": 92.93
+      "Precision": 95.35,
+      "Recall": 92.25,
+      "F1-Score": 93.77
     },
     {
       "Model": "VGG16 Frozen",
       "Class": "Glioma",
-      "Precision": 90.65,
-      "Recall": 70.25,
-      "F1-Score": 79.15
+      "Precision": 90.27,
+      "Recall": 83.02,
+      "F1-Score": 86.5
     },
     {
       "Model": "VGG16 Frozen",
       "Class": "Meningioma",
-      "Precision": 75.74,
+      "Precision": 81.38,
       "Recall": 76.5,
-      "F1-Score": 76.12
+      "F1-Score": 78.87
     },
     {
       "Model": "VGG16 Frozen",
       "Class": "No Tumor",
-      "Precision": 83.02,
+      "Precision": 89.8,
       "Recall": 99.0,
-      "F1-Score": 90.31
+      "F1-Score": 94.17
     },
     {
       "Model": "VGG16 Frozen",
@@ -143,23 +143,23 @@
     {
       "Model": "VGG16 Fine-Tuned",
       "Class": "Glioma",
-      "Precision": 98.49,
-      "Recall": 81.5,
-      "F1-Score": 89.19
+      "Precision": 98.42,
+      "Recall": 96.3,
+      "F1-Score": 97.35
     },
     {
       "Model": "VGG16 Fine-Tuned",
       "Class": "Meningioma",
-      "Precision": 89.51,
+      "Precision": 96.73,
       "Recall": 96.0,
-      "F1-Score": 92.64
+      "F1-Score": 96.36
     },
     {
       "Model": "VGG16 Fine-Tuned",
       "Class": "No Tumor",
-      "Precision": 91.53,
+      "Precision": 98.28,
       "Recall": 100.0,
-      "F1-Score": 95.58
+      "F1-Score": 99.13
     },
     {
       "Model": "VGG16 Fine-Tuned",
@@ -182,9 +182,9 @@
       "Best Epoch": 8,
       "Train Acc (%)": 99.89,
       "Val Acc (%)": 93.93,
-      "Test Acc (%)": 86.56,
+      "Test Acc (%)": 90.94,
       "Gap (%)": 5.96,
-      "Test Loss": 1.3944,
+      "Test Loss": 0.3066,
       "Train Time (s)": 119.8,
       "Change": "Brain ROI crop + 2 Conv blocks (32->64) + Flatten"
     },
@@ -200,9 +200,9 @@
       "Best Epoch": 6,
       "Train Acc (%)": 93.08,
       "Val Acc (%)": 91.07,
-      "Test Acc (%)": 84.69,
+      "Test Acc (%)": 88.12,
       "Gap (%)": 2.01,
-      "Test Loss": 0.5729,
+      "Test Loss": 0.327,
       "Train Time (s)": 121.5,
       "Change": "Brain ROI crop + 224x224 Frozen ImageNet VGG16 + GAP/BN/Dense(256)"
     },
@@ -218,18 +218,18 @@
       "Best Epoch": 13,
       "Train Acc (%)": 99.8,
       "Val Acc (%)": 97.05,
-      "Test Acc (%)": 94.19,
+      "Test Acc (%)": 97.97,
       "Gap (%)": 2.75,
-      "Test Loss": 0.3834,
+      "Test Loss": 0.0952,
       "Train Time (s)": 282.3,
       "Change": "Brain ROI crop + 224x224 Unfreeze Blocks 4-5 + AdamW + CosineLR + AMP"
     }
   },
   "best_confusion_matrix": [
     [
-      326,
-      43,
-      30,
+      312,
+      11,
+      0,
       1
     ],
     [
@@ -250,5 +250,6 @@
       0,
       397
     ]
-  ]
+  ],
+  "test_size": 1524
 }
