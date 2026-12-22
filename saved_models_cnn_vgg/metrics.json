@@ -1,0 +1,254 @@
+{
+  "framework": "PyTorch 2.16.0+cu132",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "crop_brain": true,
+  "cnn_img_size": 128,
+  "vgg_img_size": 224,
+  "seed": 42,
+  "class_names": [
+    "glioma",
+    "meningioma",
+    "notumor",
+    "pituitary"
+  ],
+  "experiments": [
+    {
+      "Family": "Custom CNN",
+      "Experiment": "Exp 1: Baseline Custom CNN",
+      "Params": 8408644,
+      "Epochs": 10,
+      "Best Epoch": 8,
+      "Train Acc (%)": 99.89,
+      "Val Acc (%)": 93.93,
+      "Test Acc (%)": 86.56,
+      "Gap (%)": 5.96,
+      "Test Loss": 1.3944,
+      "Train Time (s)": 119.8,
+      "Change": "Brain ROI crop + 2 Conv blocks (32->64) + Flatten"
+    },
+    {
+      "Family": "Custom CNN",
+      "Experiment": "Exp 2: Deeper CNN + BN + GAP + Dropout",
+      "Params": 422308,
+      "Epochs": 14,
+      "Best Epoch": 14,
+      "Train Acc (%)": 89.96,
+      "Val Acc (%)": 86.61,
+      "Test Acc (%)": 80.5,
+      "Gap (%)": 3.35,
+      "Test Loss": 0.62,
+      "Train Time (s)": 161.2,
+      "Change": "Brain ROI crop + 4 Conv blocks + BatchNorm + GAP + Dropout(0.5)"
+    },
+    {
+      "Family": "Custom CNN",
+      "Experiment": "Exp 3: Deeper CNN + Data Augmentation",
+      "Params": 422308,
+      "Epochs": 16,
+      "Best Epoch": 16,
+      "Train Acc (%)": 87.57,
+      "Val Acc (%)": 88.75,
+      "Test Acc (%)": 81.31,
+      "Gap (%)": -1.18,
+      "Test Loss": 0.6459,
+      "Train Time (s)": 192.9,
+      "Change": "Brain ROI crop + 4 Conv blocks + Flip/Rotation/Zoom/Jitter"
+    },
+    {
+      "Family": "VGG16 Transfer Learning",
+      "Experiment": "Exp 4: VGG16 Feature Extraction (Frozen, 224\u00d7224)",
+      "Params": 14848068,
+      "Epochs": 8,
+      "Best Epoch": 6,
+      "Train Acc (%)": 93.08,
+      "Val Acc (%)": 91.07,
+      "Test Acc (%)": 84.69,
+      "Gap (%)": 2.01,
+      "Test Loss": 0.5729,
+      "Train Time (s)": 121.5,
+      "Change": "Brain ROI crop + 224x224 Frozen ImageNet VGG16 + GAP/BN/Dense(256)"
+    },
+    {
+      "Family": "VGG16 Transfer Learning",
+      "Experiment": "Exp 5: VGG16 Fine-Tuning (Blocks 4\u20135, 224\u00d7224)",
+      "Params": 14848068,
+      "Epochs": 14,
+      "Best Epoch": 13,
+      "Train Acc (%)": 99.8,
+      "Val Acc (%)": 97.05,
+      "Test Acc (%)": 94.19,
+      "Gap (%)": 2.75,
+      "Test Loss": 0.3834,
+      "Train Time (s)": 282.3,
+      "Change": "Brain ROI crop + 224x224 Unfreeze Blocks 4-5 + AdamW + CosineLR + AMP"
+    }
+  ],
+  "per_class_metrics": [
+    {
+      "Model": "Best Custom CNN",
+      "Class": "Glioma",
+      "Precision": 86.65,
+      "Recall": 69.75,
+      "F1-Score": 77.29
+    },
+    {
+      "Model": "Best Custom CNN",
+      "Class": "Meningioma",
+      "Precision": 80.81,
+      "Recall": 85.25,
+      "F1-Score": 82.97
+    },
+    {
+      "Model": "Best Custom CNN",
+      "Class": "No Tumor",
+      "Precision": 85.56,
+      "Recall": 99.25,
+      "F1-Score": 91.9
+    },
+    {
+      "Model": "Best Custom CNN",
+      "Class": "Pituitary",
+      "Precision": 93.88,
+      "Recall": 92.0,
+      "F1-Score": 92.93
+    },
+    {
+      "Model": "VGG16 Frozen",
+      "Class": "Glioma",
+      "Precision": 90.65,
+      "Recall": 70.25,
+      "F1-Score": 79.15
+    },
+    {
+      "Model": "VGG16 Frozen",
+      "Class": "Meningioma",
+      "Precision": 75.74,
+      "Recall": 76.5,
+      "F1-Score": 76.12
+    },
+    {
+      "Model": "VGG16 Frozen",
+      "Class": "No Tumor",
+      "Precision": 83.02,
+      "Recall": 99.0,
+      "F1-Score": 90.31
+    },
+    {
+      "Model": "VGG16 Frozen",
+      "Class": "Pituitary",
+      "Precision": 90.95,
+      "Recall": 93.0,
+      "F1-Score": 91.97
+    },
+    {
+      "Model": "VGG16 Fine-Tuned",
+      "Class": "Glioma",
+      "Precision": 98.49,
+      "Recall": 81.5,
+      "F1-Score": 89.19
+    },
+    {
+      "Model": "VGG16 Fine-Tuned",
+      "Class": "Meningioma",
+      "Precision": 89.51,
+      "Recall": 96.0,
+      "F1-Score": 92.64
+    },
+    {
+      "Model": "VGG16 Fine-Tuned",
+      "Class": "No Tumor",
+      "Precision": 91.53,
+      "Recall": 100.0,
+      "F1-Score": 95.58
+    },
+    {
+      "Model": "VGG16 Fine-Tuned",
+      "Class": "Pituitary",
+      "Precision": 98.51,
+      "Recall": 99.25,
+      "F1-Score": 98.88
+    }
+  ],
+  "saved_models": {
+    "custom_cnn": {
+      "checkpoint": "best_custom_cnn.pt",
+      "arch": "baseline_cnn",
+      "img_size": 128,
+      "experiment": "Exp 1: Baseline Custom CNN",
+      "Family": "Custom CNN",
+      "Experiment": "Exp 1: Baseline Custom CNN",
+      "Params": 8408644,
+      "Epochs": 10,
+      "Best Epoch": 8,
+      "Train Acc (%)": 99.89,
+      "Val Acc (%)": 93.93,
+      "Test Acc (%)": 86.56,
+      "Gap (%)": 5.96,
+      "Test Loss": 1.3944,
+      "Train Time (s)": 119.8,
+      "Change": "Brain ROI crop + 2 Conv blocks (32->64) + Flatten"
+    },
+    "vgg16_frozen": {
+      "checkpoint": "exp4_vgg16_frozen.pt",
+      "arch": "vgg16_frozen",
+      "img_size": 224,
+      "experiment": "Exp 4: VGG16 Feature Extraction (Frozen, 224\u00d7224)",
+      "Family": "VGG16 Transfer Learning",
+      "Experiment": "Exp 4: VGG16 Feature Extraction (Frozen, 224\u00d7224)",
+      "Params": 14848068,
+      "Epochs": 8,
+      "Best Epoch": 6,
+      "Train Acc (%)": 93.08,
+      "Val Acc (%)": 91.07,
+      "Test Acc (%)": 84.69,
+      "Gap (%)": 2.01,
+      "Test Loss": 0.5729,
+      "Train Time (s)": 121.5,
+      "Change": "Brain ROI crop + 224x224 Frozen ImageNet VGG16 + GAP/BN/Dense(256)"
+    },
+    "vgg16_finetuned": {
+      "checkpoint": "best_brain_vgg16_finetuned.pt",
+      "arch": "vgg16_finetuned",
+      "img_size": 224,
+      "experiment": "Exp 5: VGG16 Fine-Tuning (Blocks 4\u20135, 224\u00d7224)",
+      "Family": "VGG16 Transfer Learning",
+      "Experiment": "Exp 5: VGG16 Fine-Tuning (Blocks 4\u20135, 224\u00d7224)",
+      "Params": 14848068,
+      "Epochs": 14,
+      "Best Epoch": 13,
+      "Train Acc (%)": 99.8,
+      "Val Acc (%)": 97.05,
+      "Test Acc (%)": 94.19,
+      "Gap (%)": 2.75,
+      "Test Loss": 0.3834,
+      "Train Time (s)": 282.3,
+      "Change": "Brain ROI crop + 224x224 Unfreeze Blocks 4-5 + AdamW + CosineLR + AMP"
+    }
+  },
+  "best_confusion_matrix": [
+    [
+      326,
+      43,
+      30,
+      1
+    ],
+    [
+      4,
+      384,
+      7,
+      5
+    ],
+    [
+      0,
+      0,
+      400,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      397
+    ]
+  ]
+}
